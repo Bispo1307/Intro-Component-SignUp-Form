@@ -1,0 +1,256 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --primary-red-400: hsl(0, 100%, 74%);
+  --primary-green-400: hsl(154, 59%, 51%);
+
+  --accent-purple-700: hsl(248, 32%, 49%);
+
+  --neutral-white: hsl(0, 0%, 100%);
+  --neutral-gray-900: hsl(249, 10%, 26%);
+  --neutral-purple-350: hsl(246, 25%, 77%);
+}
+
+body {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 10%;
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: var(--primary-red-400);
+  background-image: url(images/bg-intro-desktop.png);
+}
+
+.hero h1 {
+  color: var(--neutral-white);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 115%;
+  max-width: 570px;
+}
+
+.hero p {
+  color: var(--neutral-white);
+  margin-top: 20px;
+  max-width: 550px;
+  font-weight: 400;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.cta-sale {
+  width: 100%;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--neutral-white);
+  font-weight: 500;
+  background-color: var(--accent-purple-700);
+  box-shadow: 0px 8px 0px hsla(0, 0%, 0%, 0.2);
+}
+
+.cta-sale span {
+  color: var(--neutral-purple-350);
+  font-weight: 400;
+}
+
+.form-container {
+  width: 100%;
+  height: auto;
+  padding: 30px;
+  border-radius: 8px;
+  background-color: var(--neutral-white);
+}
+
+.form-container form {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.form-control {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container form .form-control {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.form-container form .form-control input {
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--neutral-purple-350);
+  outline: none;
+  width: 100%;
+}
+
+.form-container form .form-control.error input {
+  color: var(--primary-red-400);
+  border: 2px solid var(--primary-red-400);
+}
+
+.form-container form .form-control img {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 20px;
+  display: none;
+}
+
+.form-container form .form-control.error img {
+  display: block;
+}
+
+.form-container form .form-control input:focus {
+  border: 2px solid var(--accent-purple-700);
+}
+
+#btnSubmit {
+  border: none;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--neutral-white);
+  background-color: var(--primary-green-400);
+  box-shadow: 0px 3px 0px hsl(154, 56%, 31%);
+  transition: background-color 0.5s ease-out;
+}
+
+#btnSubmit:hover {
+  background-color: hsl(154, 70%, 56%);
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.terms p {
+  font-size: 12px;
+  text-align: center;
+  color: var(--neutral-purple-350);
+}
+
+.terms strong {
+  color: var(--primary-red-400);
+}
+
+.form-container .form-control span {
+  text-align: right;
+  font-size: 10px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--primary-red-400);
+  display: none;
+  margin-top: 10px;
+}
+
+.form-container .form-control.error span {
+  display: block;
+}
+
+.form-container span.terms {
+  display: block;
+  color: var(--primary-red-400);
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 20% 5%;
+    flex-direction: column;
+    background-image: url(images/bg-intro-mobile.png);
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 125%;
+  }
+
+  .hero p {
+    font-size: 18px;
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  .cta-sale h4 {
+    font-weight: 600;
+  }
+
+  .form-container form input {
+    font-weight: 700;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 900px) {
+  body {
+    padding: 5%;
+    flex-direction: column;
+    background-image: url(images/bg-intro-mobile.png);
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 125%;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .hero p {
+    text-align: center;
+    margin-top: 30px;
+    max-width: 600px;
+    font-weight: 500;
+  }
+
+  .cta {
+    gap: 40px;
+    max-width: 600px;
+  }
+
+  .cta-sale {
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  .cta-sale span {
+    color: var(--neutral-purple-350);
+    font-weight: 500;
+  }
+
+  .form-container form {
+    gap: 18px;
+  }
+}
